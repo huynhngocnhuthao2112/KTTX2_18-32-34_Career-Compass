@@ -1,0 +1,8 @@
+{
+  "name": "career-compass-offline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Career Compass - he thong tu van nghe nghiep chay offline, khong can API",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

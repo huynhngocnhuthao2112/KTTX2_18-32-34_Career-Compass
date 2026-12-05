@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Compass — Hệ thống định hướng nghề nghiệp</title>
+<style>
+:root{--ink:#17233d;--muted:#69758d;--line:#e6eaf2;--bg:#f5f7fc;--card:#fff;--a:#635bdb;--b:#14b8a6;--soft:#eeedff;--shadow:0 18px 50px rgba(36,48,92,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1220px;margin:auto;padding:24px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px;color:white;background:linear-gradient(120deg,#28265f,#5148b8 58%,#168f9b);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff35;border-radius:50%;right:-70px;top:-180px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff0a}
+.brand{font-size:12px;letter-spacing:.16em;font-weight:800;opacity:.8}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:14px 0 12px;max-width:700px}.hero p{max-width:680px;color:#e5e8ff;margin:0}.hero-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #ffffff45;background:#ffffff18;padding:7px 12px;border-radius:99px;font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:22px;margin-top:22px}.side{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}.side strong{display:block;padding:8px 10px 12px}.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:11px;border-radius:12px;color:var(--muted);font-weight:650}.nav.active,.nav:hover{background:var(--soft);color:var(--a)}.nav span{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#f0f2f8}
+main{min-width:0}.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:5px 0 16px}.eyebrow{color:var(--a);font-size:11px;letter-spacing:.13em;font-weight:850}.section-head h2{font-size:25px;margin:4px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 8px 26px #24305c08}.card h3{font-size:16px;margin:0 0 5px}.field{display:grid;gap:6px;margin:12px 0}.field label,.range-label{font-size:13px;font-weight:700}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--a);box-shadow:0 0 0 3px #635bdb18}
+.range-item{padding:12px 0;border-bottom:1px solid #f0f2f7}.range-item:last-child{border:0}.range-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.range-value{font-weight:850;color:var(--a);font-variant-numeric:tabular-nums;min-width:35px;text-align:right}.range-row{display:grid;grid-template-columns:1fr 42px;gap:12px;align-items:center;margin-top:7px}input[type=range]{width:100%;accent-color:var(--a);cursor:pointer} .range-scale{display:flex;justify-content:space-between;color:#9aa3b5;font-size:10px;margin-top:-3px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:var(--a);color:#fff;box-shadow:0 7px 18px #635bdb30}.btn.secondary{background:#eef0f7;color:var(--ink);box-shadow:none}.btn.teal{background:#0e9f91}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.progress{height:8px;border-radius:99px;background:#edf0f7;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .25s}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:linear-gradient(145deg,#fff,#f7f8ff);border:1px solid var(--line);padding:16px;border-radius:17px}.stat b{font-size:26px;display:block;color:var(--a)}.stat small{color:var(--muted)}
+.result-list{display:grid;gap:12px}.result{border:1px solid var(--line);border-radius:17px;padding:16px;background:#fff}.result-head{display:flex;justify-content:space-between;gap:12px}.rank{font-size:12px;color:var(--muted);font-weight:800}.score{font-size:22px;font-weight:900;color:var(--a)}.bar{height:8px;background:#edf0f7;border-radius:99px;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#635bdb,#17b9a5)}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;background:#f0f2fa;color:#58627b;padding:4px 8px;border-radius:99px}.why{color:#58627b;font-size:13px;margin:8px 0 0}
+.chart-wrap{height:260px;display:flex;align-items:end;gap:10px;padding:18px 8px 0;border-bottom:1px solid var(--line)}.chart-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.chart-col i{width:min(42px,70%);min-height:3px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#17b9a5,#635bdb)}.chart-col b{font-size:11px}.chart-col small{font-size:10px;color:var(--muted);text-align:center;max-width:80px}
+.notice{background:#fff9e9;border:1px solid #f5e4b7;color:#755b1e;padding:13px 15px;border-radius:13px;font-size:12px;margin-top:14px}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #cfd5e4;border-radius:16px}
+footer{text-align:center;color:#8a94a8;font-size:12px;padding:28px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.side strong{display:none}.nav{white-space:nowrap;width:auto}.nav span{display:none}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:12px}.hero{padding:24px 20px;border-radius:21px}.stat-grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.section-head{align-items:start;flex-direction:column}.card{padding:15px}}
+@media print{body{background:#fff}.shell{max-width:none;padding:0}.hero{box-shadow:none}.side,.actions,.no-print{display:none!important}.layout{display:block}.panel{display:block!important;break-inside:avoid}.card,.result{box-shadow:none}footer{display:none}}
+</style></head>
+<body><div class="shell">
+<header class="hero"><div class="brand">CAREER COMPASS / STUDENT EDITION</div><h1>Khám phá thế mạnh.<br>Kiến tạo tương lai.</h1><p>Bản mẫu định hướng nghề nghiệp kết nối năng lực học tập, năng khiếu, sở thích và tín hiệu thị trường lao động để gợi ý nhóm ngành nên khám phá.</p><div class="hero-foot"><span class="pill">✦ Cá nhân hóa theo hồ sơ</span><span class="pill">◈ Công thức minh bạch</span><span class="pill">✦ Tư vấn tự động không cần API</span></div></header>
+<div class="layout">
+<aside class="side"><strong>HÀNH TRÌNH CỦA BẠN</strong>
+<button class="nav active" data-tab="profile"><span>01</span> Hồ sơ cá nhân</button><button class="nav" data-tab="subjects"><span>02</span> Năng lực học tập</button><button class="nav" data-tab="strengths"><span>03</span> Năng khiếu & sở thích</button><button class="nav" data-tab="results"><span>04</span> Kết quả phân tích</button><button class="nav" data-tab="roadmap"><span>05</span> Lộ trình khám phá</button>
+</aside>
+<main>
+<section class="panel active" id="profile"><div class="section-head"><div><div class="eyebrow">01 / YOUR PROFILE</div><h2>Hồ sơ cá nhân</h2><div class="muted">Một vài thông tin cơ bản để cá nhân hóa gợi ý.</div></div></div>
+<div class="grid"><div class="card"><h3>Thông tin học tập</h3><div class="field"><label for="grade">Khối lớp</label><select id="grade"><option value="10">Lớp 10</option><option value="11">Lớp 11</option><option value="12" selected>Lớp 12</option></select></div><div class="field"><label for="goal">Mục tiêu hiện tại</label><select id="goal"><option>Khám phá ngành nghề phù hợp</option><option>Chọn nhóm ngành đại học</option><option>Tìm hiểu nghề và kỹ năng tương lai</option><option>Chưa xác định</option></select></div></div>
+<div class="card"><h3>Tiến độ đánh giá</h3><p class="muted">Hoàn thành các tiêu chí bên dưới để nhận kết quả rõ ràng hơn.</p><div style="font-size:28px;font-weight:900;color:var(--a)" id="progressText">0%</div><div class="progress"><i id="progressBar"></i></div><p class="muted" style="font-size:12px">Điểm 0 nghĩa là “chưa rõ”, không bị xem là điểm yếu. Đánh giá gồm môn học, năng khiếu và sở thích.</p><div class="actions"><button class="btn" onclick="go('subjects')">Bắt đầu đánh giá →</button></div></div></div></section>
+<section class="panel" id="subjects"><div class="section-head"><div><div class="eyebrow">02 / ACADEMIC PROFILE</div><h2>Năng lực học tập</h2><div class="muted">Tự đánh giá mức độ yêu thích và tự tin ở từng môn học.</div></div></div><div class="grid" id="subjectGrid"></div><div class="actions"><button class="btn secondary" onclick="go('profile')">← Quay lại</button><button class="btn" onclick="go('strengths')">Tiếp tục →</button></div></section>
+<section class="panel" id="strengths"><div class="section-head"><div><div class="eyebrow">03 / PERSONAL STRENGTHS</div><h2>Năng khiếu & sở thích</h2><div class="muted">Tự đánh giá năng khiếu và hoạt động bạn yêu thích. Điểm 0 nghĩa là chưa rõ hoặc chưa có trải nghiệm.</div></div></div><h3 style="margin:12px 0">A. Năng khiếu / phẩm chất</h3><div class="grid" id="strengthGrid"></div><h3 style="margin:22px 0 8px">B. Sở thích và môi trường làm việc</h3><p class="muted" style="font-size:13px">Bạn hứng thú với hoạt động hoặc môi trường nào? Hãy chấm theo cảm nhận hiện tại.</p><div class="grid" id="interestGrid"></div><div class="actions"><button class="btn secondary" onclick="go('subjects')">← Quay lại</button><button class="btn teal" onclick="analyze()">Phân tích hồ sơ ✦</button></div></section>
+<section class="panel" id="results"><div class="section-head"><div><div class="eyebrow">04 / YOUR INSIGHTS</div><h2>Bản đồ định hướng của bạn</h2><div class="muted">Điểm phù hợp và phần tư vấn định hướng được xử lý ngay trên trình duyệt, không cần API hay kết nối máy chủ AI.</div></div><button class="btn secondary no-print" onclick="analyze()">↻ Cập nhật</button></div><div id="resultContent"><div class="empty">Hoàn thành đánh giá và nhấn “Phân tích hồ sơ” để xem kết quả.</div></div>
+<div class="card" id="aiAdvisor" style="margin-top:16px">
+  <div class="section-head" style="margin:0 0 8px"><div><div class="eyebrow">CAREER GUIDANCE / OFFLINE</div><h2 style="font-size:20px">Tư vấn định hướng cá nhân hóa</h2></div><span class="chip">Tùy chọn</span></div>
+  <p class="muted" style="font-size:13px">Hệ thống tạo gợi ý dựa trên điểm số, môn học, năng khiếu, sở thích và Top 5 nhóm ngành vừa tính. Không cần API key, không gửi dữ liệu ra máy chủ.</p>
+  <div class="actions no-print" style="margin-top:10px"><button class="btn" id="aiAdviceBtn" type="button" onclick="requestAIAdvice()">✦ Xem tư vấn định hướng</button><span class="muted" id="aiStatus" style="font-size:12px;align-self:center">Cần có kết quả phân tích trước.</span></div>
+  <div id="aiAdviceContent" style="margin-top:14px"></div>
+  <div id="careerChat" class="card" style="margin-top:14px;display:none;background:#fafaff">
+    <h3>Trao đổi thêm về định hướng của bạn</h3>
+    <p class="muted" style="font-size:13px">Chọn câu hỏi gợi ý hoặc tự nhập câu hỏi. Hệ thống phản hồi dựa trên hồ sơ và dữ liệu có sẵn, không cần API.</p>
+    <div class="chips no-print" style="margin:12px 0">
+      <button class="chip" type="button" onclick="askCareer('Vì sao nhóm ngành đứng đầu phù hợp với mình?')">Vì sao ngành này phù hợp?</button>
+      <button class="chip" type="button" onclick="askCareer('Mình nên cải thiện môn học và kỹ năng nào?')">Nên cải thiện gì?</button>
+      <button class="chip" type="button" onclick="askCareer('Mình có thể thử hoạt động gì để hiểu ngành hơn?')">Nên trải nghiệm gì?</button>
+      <button class="chip" type="button" onclick="askCareer('Nếu phân vân giữa hai nhóm ngành thì nên làm sao?')">Nếu còn phân vân thì sao?</button>
+    </div>
+    <div id="careerChatLog" aria-live="polite" style="display:grid;gap:10px;max-height:360px;overflow:auto;padding:4px 2px"></div>
+    <form class="no-print" onsubmit="sendCareerQuestion(event)" style="display:flex;gap:8px;margin-top:12px">
+      <input id="careerQuestion" type="text" maxlength="300" placeholder="Nhập câu hỏi của bạn..." style="flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px 12px">
+      <button class="btn" type="submit">Gửi</button>
+    </form>
+    <p class="muted" style="font-size:11px;margin:8px 0 0">Đây là trao đổi tự động theo quy tắc, không phải AI trực tuyến.</p>
+  </div>
+  <div class="notice">Đây là tư vấn tự động theo quy tắc có sẵn, không phải AI trực tuyến. Gợi ý chỉ mang tính tham khảo; hãy kiểm chứng thông tin ngành học, tuyển sinh và thị trường từ nguồn chính thức, đồng thời trao đổi với giáo viên/người thân trước quyết định quan trọng.</div>
+</div></section>
+<section class="panel" id="roadmap"><div class="section-head"><div><div class="eyebrow">05 / NEXT STEPS</div><h2>Lộ trình khám phá ngành nghề</h2><div class="muted">Biến gợi ý thành trải nghiệm thực tế từng bước.</div></div></div><div class="grid"><div class="card"><h3>Tuần 1 · Tìm hiểu</h3><p class="muted">Chọn 2–3 nhóm ngành trong kết quả. Đọc mô tả công việc, môn học nền tảng và kỹ năng cần có.</p></div><div class="card"><h3>Tuần 2 · Trải nghiệm</h3><p class="muted">Thử một dự án nhỏ: thiết kế poster, viết bài, lập trình đơn giản, thí nghiệm hoặc hoạt động cộng đồng.</p></div><div class="card"><h3>Tuần 3 · Đối chiếu</h3><p class="muted">Tra cứu chương trình đào tạo, học phí, phương thức tuyển sinh và môi trường học của các trường.</p></div><div class="card"><h3>Tuần 4 · Trao đổi</h3><p class="muted">Trao đổi với giáo viên, người thân hoặc người đang học/làm trong lĩnh vực để kiểm chứng lựa chọn.</p></div></div><div class="notice">Định hướng nghề nghiệp là quá trình khám phá. Hãy dùng kết quả như điểm khởi đầu, không phải kết luận cố định về tương lai.</div></section>
+</main></div><footer>CAREER COMPASS · Bản mẫu gợi ý theo quy tắc và trọng số · Dữ liệu được xử lý ngay trên trình duyệt</footer></div>
+<script>
+// Khi chạy trên OneCompiler: điền URL máy chủ đã deploy vào chuỗi bên dưới.
+let latestCareerResults = [];
+let latestCareerPayload = null;
+
+const subjects=[
+["Toán","Tư duy logic, phân tích và định lượng"],
+["Tin học","Lập trình, dữ liệu và công nghệ số"],
+["Vật lý","Quy luật tự nhiên, kỹ thuật và năng lượng"],
+["Hóa học","Chất, vật liệu, phản ứng và thí nghiệm"],
+["Sinh học","Sự sống, cơ thể và hệ sinh thái"],
+["Ngữ văn","Đọc hiểu, lập luận và diễn đạt"],
+["Tiếng Anh","Giao tiếp, học thuật và hội nhập"],
+["Ngoại ngữ 2","Ngôn ngữ bổ sung và giao tiếp đa văn hóa"],
+["Lịch sử","Bối cảnh xã hội, tư duy thời gian và phân tích tư liệu"],
+["Địa lí","Không gian, môi trường, dân cư và kinh tế vùng"],
+["Giáo dục kinh tế và pháp luật","Kinh tế, quyền – nghĩa vụ và tư duy công dân"],
+["Công nghệ","Thiết kế kỹ thuật, quy trình và ứng dụng"],
+["Âm nhạc","Cảm thụ, biểu đạt và sáng tạo âm thanh"],
+["Mỹ thuật","Thẩm mỹ, hình ảnh và tư duy thiết kế"],
+["Giáo dục thể chất","Vận động, kỷ luật và tinh thần thể thao"],
+["Hoạt động trải nghiệm, hướng nghiệp","Khám phá bản thân, hợp tác và trải nghiệm nghề"]
+];
+const strengths=[["Logic & giải quyết vấn đề","Phân tích dữ kiện, tìm quy luật"],["Sáng tạo & thiết kế","Tạo ý tưởng, hình ảnh hoặc sản phẩm"],["Giao tiếp & thuyết phục","Trình bày, lắng nghe, kết nối"],["Chăm sóc & hỗ trợ","Quan tâm, đồng hành cùng người khác"],["Nghiên cứu & khám phá","Đặt câu hỏi, tìm hiểu chuyên sâu"],["Tổ chức & lãnh đạo","Lập kế hoạch, phối hợp nhóm"],["Thực hành & kỹ thuật","Lắp ráp, vận hành, thao tác"],["Ngôn ngữ & viết lách","Diễn đạt, kể chuyện, truyền tải thông tin"]];
+const interests=[
+["Con người & giao tiếp","Làm việc, trao đổi và hỗ trợ khách hàng hoặc cộng đồng"],
+["Dữ liệu & phân tích","Làm việc với con số, thông tin và tìm quy luật"],
+["Sáng tạo & nội dung","Tạo ý tưởng, hình ảnh, sản phẩm hoặc câu chuyện"],
+["Công nghệ & máy móc","Khám phá công nghệ, thiết bị và cách hệ thống vận hành"],
+["Tác động xã hội & cộng đồng","Tạo ảnh hưởng tích cực, chăm sóc con người hoặc môi trường"],
+["Tổ chức & vận hành ổn định","Lập kế hoạch, điều phối quy trình và duy trì chất lượng"]
+];
+const careers=[
+{name:"Công nghệ thông tin & dữ liệu",desc:"Phát triển phần mềm, hệ thống số, dữ liệu và giải pháp công nghệ.",subjects:["Toán","Tin học","Vật lý","Tiếng Anh","Công nghệ"],skills:["Logic & giải quyết vấn đề","Nghiên cứu & khám phá","Thực hành & kỹ thuật"],interests:["Dữ liệu & phân tích","Công nghệ & máy móc"],jobs:["Phát triển phần mềm","Phân tích dữ liệu","An toàn thông tin"],learn:"Toán, Tin học, tiếng Anh và tư duy thuật toán; thử xây dựng website hoặc phân tích bộ dữ liệu nhỏ.",schools:["ĐH Công nghệ Thông tin – ĐHQG TP.HCM","ĐH Bách khoa – ĐHQG TP.HCM","ĐH FPT"],market:"Kỹ năng số, dữ liệu, an toàn thông tin và khả năng cập nhật công nghệ là những hướng cần theo dõi."},
+{name:"Kỹ thuật – tự động hóa",desc:"Thiết kế, vận hành và cải tiến máy móc, thiết bị, hệ thống kỹ thuật.",subjects:["Toán","Vật lý","Tin học","Hóa học","Công nghệ"],skills:["Logic & giải quyết vấn đề","Thực hành & kỹ thuật","Nghiên cứu & khám phá"],interests:["Công nghệ & máy móc","Dữ liệu & phân tích"],jobs:["Kỹ sư cơ điện tử","Kỹ sư điện – điện tử","Kỹ sư tự động hóa"],learn:"Toán, Vật lý, Tin học và Công nghệ; trải nghiệm robot, STEM hoặc mô hình kỹ thuật.",schools:["ĐH Bách khoa – ĐHQG TP.HCM","ĐH Sư phạm Kỹ thuật TP.HCM","ĐH Công nghiệp TP.HCM"],market:"Tự động hóa, sản xuất thông minh và kỹ năng thực hành là các xu hướng đáng tìm hiểu."},
+{name:"Kinh doanh – tài chính",desc:"Phân tích hoạt động kinh doanh, tài chính, kế toán và quản trị nguồn lực.",subjects:["Toán","Tin học","Tiếng Anh","Giáo dục kinh tế và pháp luật","Địa lí"],skills:["Giao tiếp & thuyết phục","Tổ chức & lãnh đạo","Logic & giải quyết vấn đề"],interests:["Dữ liệu & phân tích","Con người & giao tiếp","Tổ chức & vận hành ổn định"],jobs:["Tài chính – kế toán","Phân tích kinh doanh","Quản trị nhân sự"],learn:"Toán, Tin học, Ngoại ngữ; thử lập kế hoạch ngân sách hoặc phân tích một mô hình kinh doanh nhỏ.",schools:["ĐH Kinh tế TP.HCM","ĐH Kinh tế – Luật, ĐHQG TP.HCM","ĐH Ngân hàng TP.HCM"],market:"Năng lực phân tích dữ liệu, công cụ số, ngoại ngữ và giao tiếp có ích trong nhiều vị trí."},
+{name:"Marketing – truyền thông – thiết kế",desc:"Nghiên cứu công chúng, xây dựng nội dung, thương hiệu, sản phẩm và trải nghiệm sáng tạo.",subjects:["Ngữ văn","Tiếng Anh","Mỹ thuật","Tin học","Âm nhạc"],skills:["Sáng tạo & thiết kế","Giao tiếp & thuyết phục","Ngôn ngữ & viết lách"],interests:["Sáng tạo & nội dung","Con người & giao tiếp","Dữ liệu & phân tích"],jobs:["Marketing số","Quan hệ công chúng","Thiết kế đồ họa / UX-UI","Sáng tạo nội dung"],learn:"Ngữ văn, Ngoại ngữ, Tin học và Mỹ thuật; thử thiết kế poster, viết nội dung hoặc làm chiến dịch truyền thông học đường.",schools:["ĐH Kinh tế TP.HCM","ĐH KHXH&NV – ĐHQG TP.HCM","ĐH Văn Lang"],market:"Sáng tạo nội dung ngày càng gắn với nền tảng số, phân tích hiệu quả và hiểu biết công chúng."},
+{name:"Y tế – sức khỏe – khoa học sự sống",desc:"Chăm sóc sức khỏe, nghiên cứu y sinh và ứng dụng khoa học sự sống.",subjects:["Sinh học","Hóa học","Toán","Tiếng Anh"],skills:["Chăm sóc & hỗ trợ","Nghiên cứu & khám phá","Logic & giải quyết vấn đề"],interests:["Con người & giao tiếp","Tác động xã hội & cộng đồng","Dữ liệu & phân tích"],jobs:["Y khoa","Điều dưỡng","Dược học","Kỹ thuật xét nghiệm","Công nghệ sinh học"],learn:"Sinh học, Hóa học và Toán; tìm hiểu chương trình đào tạo, điều kiện hành nghề và yêu cầu thực hành của từng nghề.",schools:["ĐH Y Dược TP.HCM","ĐH Y khoa Phạm Ngọc Thạch","ĐH Khoa học Tự nhiên – ĐHQG TP.HCM"],market:"Nhu cầu chăm sóc sức khỏe và nghiên cứu khoa học sự sống cần được xem xét cùng yêu cầu đào tạo, cấp phép và đạo đức nghề."},
+{name:"Giáo dục – tâm lý – xã hội",desc:"Phát triển con người, giảng dạy, nghiên cứu xã hội và hỗ trợ cộng đồng.",subjects:["Ngữ văn","Lịch sử","Địa lí","Tiếng Anh","Giáo dục kinh tế và pháp luật"],skills:["Giao tiếp & thuyết phục","Chăm sóc & hỗ trợ","Ngôn ngữ & viết lách"],interests:["Con người & giao tiếp","Tác động xã hội & cộng đồng"],jobs:["Giáo viên","Tâm lý học","Công tác xã hội","Chuyên viên đào tạo"],learn:"Ngữ văn, Ngoại ngữ và các môn khoa học xã hội; thử hướng dẫn học tập hoặc tham gia hoạt động cộng đồng.",schools:["ĐH Sư phạm TP.HCM","ĐH KHXH&NV – ĐHQG TP.HCM","ĐH Mở TP.HCM"],market:"Kỹ năng giao tiếp, thấu hiểu người học, năng lực số và thích ứng với môi trường đa dạng rất quan trọng."},
+{name:"Logistics – chuỗi cung ứng",desc:"Tổ chức vận tải, kho vận, xuất nhập khẩu và luồng hàng hóa – thông tin.",subjects:["Toán","Địa lí","Tiếng Anh","Tin học","Giáo dục kinh tế và pháp luật"],skills:["Tổ chức & lãnh đạo","Logic & giải quyết vấn đề","Giao tiếp & thuyết phục"],interests:["Tổ chức & vận hành ổn định","Dữ liệu & phân tích","Con người & giao tiếp"],jobs:["Điều phối vận tải","Chuyên viên xuất nhập khẩu","Quản lý kho vận","Phân tích chuỗi cung ứng"],learn:"Toán, Địa lí, Ngoại ngữ và Tin học; thử mô phỏng lập kế hoạch giao hàng hoặc quản lý tồn kho.",schools:["ĐH Giao thông Vận tải TP.HCM","ĐH Kinh tế TP.HCM","ĐH Tôn Đức Thắng"],market:"Logistics, vận tải, thương mại và kỹ năng dữ liệu là các tín hiệu thị trường cần theo dõi theo từng địa phương."},
+{name:"Luật – chính sách – đối ngoại",desc:"Nghiên cứu quy định, lập luận, giải quyết vấn đề pháp lý và quan hệ giữa các bên.",subjects:["Ngữ văn","Lịch sử","Địa lí","Tiếng Anh","Giáo dục kinh tế và pháp luật"],skills:["Logic & giải quyết vấn đề","Giao tiếp & thuyết phục","Ngôn ngữ & viết lách"],interests:["Con người & giao tiếp","Tác động xã hội & cộng đồng","Dữ liệu & phân tích"],jobs:["Luật sư","Chuyên viên pháp chế","Nghiên cứu chính sách","Đối ngoại"],learn:"Ngữ văn, Ngoại ngữ, Lịch sử và Giáo dục kinh tế và pháp luật; rèn đọc hiểu, lập luận, viết và tranh biện.",schools:["ĐH Luật TP.HCM","ĐH Kinh tế – Luật, ĐHQG TP.HCM","ĐH KHXH&NV – ĐHQG TP.HCM"],market:"Ngoại ngữ, kỹ năng nghiên cứu, hiểu biết pháp luật và khả năng thích ứng với môi trường quốc tế là lợi thế."},
+{name:"Nông nghiệp công nghệ cao – môi trường",desc:"Ứng dụng khoa học và công nghệ vào nông nghiệp, thực phẩm, tài nguyên và phát triển bền vững.",subjects:["Sinh học","Hóa học","Địa lí","Toán","Tin học","Công nghệ"],skills:["Nghiên cứu & khám phá","Thực hành & kỹ thuật","Chăm sóc & hỗ trợ"],interests:["Tác động xã hội & cộng đồng","Công nghệ & máy móc","Dữ liệu & phân tích"],jobs:["Công nghệ sinh học","Khoa học môi trường","Nông nghiệp thông minh","Kiểm nghiệm thực phẩm"],learn:"Sinh học, Hóa học, Địa lí và Công nghệ; tham gia dự án STEM, hoạt động môi trường hoặc tìm hiểu nông nghiệp thông minh.",schools:["ĐH Nông Lâm TP.HCM","ĐH Khoa học Tự nhiên – ĐHQG TP.HCM","ĐH Công Thương TP.HCM"],market:"Chuyển đổi xanh, an toàn thực phẩm, công nghệ sinh học và sử dụng tài nguyên hiệu quả là các hướng đáng quan tâm."}
+];
+function makeRanges(data,target,prefix){document.getElementById(target).innerHTML=data.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><div class="muted" style="font-size:12px">${x[1]}</div><div class="range-item"><div class="range-row"><input type="range" min="0" max="5" step="1" value="0" id="${prefix}${i}" aria-label="${x[0]}"><output class="range-value" for="${prefix}${i}" id="v_${prefix}${i}">0/5</output></div><div class="range-scale"><span>Chưa rõ</span><span>Rất phù hợp</span></div></div></div>`).join("");}
+makeRanges(subjects,"subjectGrid","s");makeRanges(strengths,"strengthGrid","k");makeRanges(interests,"interestGrid","i");
+document.addEventListener("input",e=>{if(e.target.matches('input[type=range]')){document.getElementById("v_"+e.target.id).textContent=e.target.value+"/5";updateProgress();}});
+function updateProgress(){let all=[...document.querySelectorAll('input[type=range]')],n=all.filter(x=>+x.value>0).length,p=Math.round(n/all.length*100);document.getElementById("progressText").textContent=p+"%";document.getElementById("progressBar").style.width=p+"%";}
+function go(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+function avg(names,prefix){let vals=names.map((_,i)=>+document.getElementById(prefix+i).value).filter(v=>v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;}
+function analyze(){
+ const meanFor=(names,data,prefix)=>{const vals=names.map(n=>{const idx=data.findIndex(x=>x[0]===n);return idx<0?0:+document.getElementById(prefix+idx).value}).filter(v=>v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;};
+ const scored=careers.map(c=>{
+  const sa=meanFor(c.subjects,subjects,"s"),ka=meanFor(c.skills,strengths,"k"),ia=meanFor(c.interests,interests,"i");
+  const parts=[[sa,.4],[ka,.3],[ia,.3]].filter(x=>x[0]!==null);
+  const score=parts.length?parts.reduce((sum,x)=>sum+x[0]*x[1],0)/parts.reduce((sum,x)=>sum+x[1],0):3;
+  return {...c,score,sa,ka,ia};
+ }).sort((a,b)=>b.score-a.score);
+ const top=scored.slice(0,5),avgScore=top.reduce((a,b)=>a+b.score,0)/top.length;
+ latestCareerResults = top;
+ latestCareerPayload = buildCareerPayload(top);
+ document.getElementById("resultContent").innerHTML=`
+ <div class="stat-grid"><div class="stat"><b>${(top[0].score*20).toFixed(0)}/100</b><small>Điểm phù hợp cao nhất</small></div><div class="stat"><b>${top.length}</b><small>Nhóm ngành nổi bật</small></div><div class="stat"><b>${Math.round(avgScore*20)}%</b><small>Mức phù hợp trung bình Top 5</small></div></div>
+ <div class="grid" style="margin-top:14px"><div class="card"><h3>So sánh mức độ phù hợp</h3><div class="chart-wrap">${top.map(x=>`<div class="chart-col"><b>${Math.round(x.score*20)}</b><i style="height:${x.score/5*72}%"></i><small>${x.name}</small></div>`).join("")}</div></div><div class="card"><h3>Cách tính điểm</h3><p class="muted" style="font-size:13px">Điểm phù hợp = 40% môn học + 30% năng khiếu + 30% sở thích. Mỗi nhóm được tính trung bình trên thang 1–5 rồi quy đổi về thang 100.</p><p class="muted" style="font-size:13px">Nếu một nhóm chưa có dữ liệu (tất cả bằng 0), hệ thống tạm bỏ trọng số nhóm đó và chuẩn hóa lại các trọng số còn lại.</p></div></div>
+ <h3 style="margin:22px 0 12px">Top 5 nhóm ngành gợi ý</h3><div class="result-list">${top.map((x,i)=>`<article class="result"><div class="result-head"><div><div class="rank">GỢI Ý ${String(i+1).padStart(2,"0")}</div><h3 style="margin:3px 0">${x.name}</h3></div><div class="score">${Math.round(x.score*20)}<small style="font-size:11px;color:#8a94a8">/100</small></div></div><div class="bar"><i style="width:${x.score/5*100}%"></i></div><p class="why">${x.desc}</p><div class="chips">${x.jobs.map(j=>`<span class="chip">${j}</span>`).join("")}</div><p class="why"><b>Căn cứ gợi ý:</b> Môn học ${x.sa===null?"chưa có dữ liệu":x.sa.toFixed(1)+"/5"}; năng khiếu ${x.ka===null?"chưa có dữ liệu":x.ka.toFixed(1)+"/5"}; sở thích ${x.ia===null?"chưa có dữ liệu":x.ia.toFixed(1)+"/5"}. ${x.learn}</p><p class="why"><b>Tín hiệu thị trường cần theo dõi:</b> ${x.market}</p><p class="why"><b>Trường có thể tìm hiểu:</b> ${x.schools.join(" · ")}</p><p class="why"><b>Lưu ý tuyển sinh:</b> Đây là ví dụ trường có lĩnh vực đào tạo liên quan, không khẳng định trường đang tuyển đúng mọi nghề nêu trên. Hãy kiểm tra ngành, mã ngành, tổ hợp và phương thức xét tuyển trong đề án tuyển sinh chính thức của năm dự tuyển.</p></article>`).join("")}</div>
+ <div class="notice">Kết quả là gợi ý tham khảo dựa trên tự đánh giá, không phải xác suất thành công hay kết luận nghề nghiệp. Dữ liệu trường và xu hướng chỉ giúp định hướng tra cứu; cần xác minh thông tin mới nhất trên website chính thức của trường và cơ quan tuyển sinh.</div>
+ <div class="actions no-print"><button class="btn" onclick="go('roadmap')">Xem lộ trình khám phá →</button><button class="btn secondary" onclick="window.print()">In / Lưu PDF</button><button class="btn secondary" onclick="copyResult()">Sao chép tóm tắt</button><button class="btn secondary" onclick="resetAll()">Làm lại từ đầu</button></div>`;
+ go("results");
+}
+
+function buildCareerPayload(top){
+ const readGroup=(data,prefix)=>data.map((x,i)=>({name:x[0],description:x[1],score:Number(document.getElementById(prefix+i).value)}));
+ return {
+  grade:document.getElementById("grade").value,
+  goal:document.getElementById("goal").value,
+  subjects:readGroup(subjects,"s"),
+  aptitudes:readGroup(strengths,"k"),
+  interests:readGroup(interests,"i"),
+  topCareers:top.map((x,i)=>({
+   rank:i+1,name:x.name,score:Math.round(x.score*20),
+   subjectAverage:x.sa===null?null:Number(x.sa.toFixed(2)),
+   aptitudeAverage:x.ka===null?null:Number(x.ka.toFixed(2)),
+   interestAverage:x.ia===null?null:Number(x.ia.toFixed(2)),
+   description:x.desc,jobs:x.jobs,learning:x.learn,
+   marketSignal:x.market,schoolsToExplore:x.schools
+  }))
+ };
+}
+function escapeAIHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function requestAIAdvice(){
+ if(!latestCareerPayload){
+  document.getElementById("aiStatus").textContent="Bạn hãy hoàn thành đánh giá và nhấn “Phân tích hồ sơ” trước.";
+  return;
+ }
+ const status=document.getElementById("aiStatus"),target=document.getElementById("aiAdviceContent");
+ const profile=latestCareerPayload;
+ const top=profile.topCareers||[];
+ const best=top[0];
+ const ranked=top.slice(0,3);
+ const rated=(items)=>items.filter(x=>Number(x.score)>0).sort((a,b)=>b.score-a.score);
+ const strongSubjects=rated(profile.subjects||[]).slice(0,3);
+ const strongAptitudes=rated(profile.aptitudes||[]).slice(0,3);
+ const strongInterests=rated(profile.interests||[]).slice(0,3);
+ const weakSubjects=(profile.subjects||[]).filter(x=>Number(x.score)>0).sort((a,b)=>a.score-b.score).slice(0,2);
+ const lines=[];
+ lines.push(`1. CHÂN DUNG HỌC TẬP\nBạn đang học lớp ${profile.grade||"chưa xác định"}. Mục tiêu hiện tại: ${profile.goal||"khám phá ngành nghề phù hợp"}.`);
+ if(strongSubjects.length) lines.push(`\nMôn học bạn tự đánh giá nổi bật: ${strongSubjects.map(x=>`${x.name} (${x.score}/5)`).join(", ")}.`);
+ if(strongAptitudes.length) lines.push(`Năng khiếu nổi bật: ${strongAptitudes.map(x=>`${x.name} (${x.score}/5)`).join(", ")}.`);
+ if(strongInterests.length) lines.push(`Sở thích nổi bật: ${strongInterests.map(x=>`${x.name} (${x.score}/5)`).join(", ")}.`);
+ lines.push(`\n2. BA NHÓM NGÀNH NÊN KHÁM PHÁ`);
+ ranked.forEach((c,i)=>{
+  lines.push(`${i+1}. ${c.name} – mức phù hợp ${c.score}/100. ${c.description||""} Nghề có thể tìm hiểu: ${(c.jobs||[]).slice(0,4).join(", ")||"Tra cứu các vị trí liên quan trong nhóm ngành"}.`);
+ });
+ if(best) lines.push(`\nNhóm đứng đầu hiện tại là ${best.name}. Đây là gợi ý dựa trên thông tin bạn tự đánh giá, không phải kết luận chắc chắn về nghề nghiệp.`);
+ lines.push(`\n3. GỢI Ý CẢI THIỆN\n${weakSubjects.length?`Bạn có thể củng cố thêm các môn đang tự chấm thấp hơn trong số đã nhập: ${weakSubjects.map(x=>`${x.name} (${x.score}/5)`).join(", ")}.`:`Hãy tiếp tục cập nhật điểm môn học khi có kết quả học tập mới.`} Chọn một kỹ năng nền tảng liên quan đến nhóm ngành đứng đầu và luyện tập đều đặn qua bài tập hoặc dự án nhỏ.`);
+ lines.push(`\n4. BA HOẠT ĐỘNG TRẢI NGHIỆM TRONG MỘT THÁNG\n• Tuần 1: Đọc chương trình đào tạo và mô tả công việc của hai nghề thuộc nhóm ngành đứng đầu.\n• Tuần 2: Làm một sản phẩm nhỏ liên quan đến lĩnh vực đó (bài viết, poster, bảng dữ liệu, mô hình hoặc dự án thử nghiệm).\n• Tuần 3–4: Trao đổi với giáo viên hoặc người đang học/làm trong ngành; ghi lại điều phù hợp và điều bạn còn băn khoăn.`);
+ lines.push(`\n5. CÂU HỎI ĐỂ TỰ KIỂM TRA\n• Bạn thích công việc hằng ngày nào trong nhóm ngành này, không chỉ thích tên ngành?\n• Bạn có sẵn sàng học các môn và kỹ năng nền tảng của ngành không?\n• Bạn đã kiểm tra chương trình đào tạo, học phí và phương thức tuyển sinh từ website chính thức chưa?`);
+ target.innerHTML=`<div class="result"><h3>Gợi ý tư vấn theo hồ sơ</h3><div style="white-space:pre-wrap;line-height:1.75">${escapeAIHTML(lines.join("\n"))}</div></div>`;
+ status.textContent="Đã tạo tư vấn tự động từ hồ sơ; không sử dụng API.";
+ const chat=document.getElementById("careerChat"); chat.style.display="block";
+ document.getElementById("careerChatLog").innerHTML="";
+ addCareerMessage("bot","Mình đã xem hồ sơ của bạn. Bạn muốn tìm hiểu thêm điều gì về các nhóm ngành được gợi ý?");
+}
+function addCareerMessage(role,text){
+ const log=document.getElementById("careerChatLog"),bubble=document.createElement("div");
+ bubble.style.cssText=`max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.55;${role==="user"?"justify-self:end;background:#635bdb;color:white":"justify-self:start;background:white;border:1px solid var(--line);color:var(--ink)"}`;
+ bubble.textContent=text; log.appendChild(bubble); log.scrollTop=log.scrollHeight;
+}
+function sendCareerQuestion(event){event.preventDefault();const input=document.getElementById("careerQuestion"),q=input.value.trim();if(!q)return;input.value="";askCareer(q);}
+function askCareer(question){
+ if(!latestCareerPayload){document.getElementById("aiStatus").textContent="Hãy phân tích hồ sơ trước khi trao đổi.";return;}
+ const q=String(question||"").trim();if(!q)return;addCareerMessage("user",q);
+ const p=latestCareerPayload,top=p.topCareers||[],best=top[0],second=top[1],low=(p.subjects||[]).filter(x=>x.score>0).sort((a,b)=>a.score-b.score).slice(0,3);
+ const strong=[...(p.subjects||[]),...(p.aptitudes||[]),...(p.interests||[])].filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+ const t=q.toLocaleLowerCase("vi");let a="";
+ if(/vì sao|phù hợp|hợp với|lý do/.test(t)) a=best?`Nhóm ${best.name} đang đứng đầu với ${best.score}/100. Điểm này phản ánh sự kết hợp giữa môn học, năng khiếu và sở thích bạn tự đánh giá. ${best.description||""} Bạn nên tìm hiểu môn học thực tế và công việc hằng ngày để kiểm tra thêm mức độ phù hợp.`:"Bạn hãy hoàn thành đánh giá và phân tích hồ sơ trước nhé.";
+ else if(/cải thiện|môn học|kỹ năng|yếu/.test(t)) a=`Bạn có thể xem lại ${low.length?low.map(x=>`${x.name} (${x.score}/5)`).join(", "):"các môn học chưa có dữ liệu"}. Đây chỉ là những mục bạn tự chấm thấp hơn, không có nghĩa là bạn kém. Thế mạnh đã ghi nhận: ${strong.map(x=>x.name).join(", ")||"chưa đủ dữ liệu"}. Hãy chọn một kỹ năng liên quan ngành quan tâm và luyện qua dự án nhỏ.`;
+ else if(/trải nghiệm|thử|hoạt động|dự án/.test(t)) a=`Bạn có thể thử: (1) đọc mô tả một ngày làm việc của nghề trong ${best?.name||"nhóm ngành quan tâm"}; (2) làm sản phẩm nhỏ như bài viết, poster, bảng dữ liệu hoặc mô hình; (3) trao đổi với giáo viên hay người đang học/làm trong lĩnh vực. Sau đó ghi lại điều bạn thích và chưa thích.`;
+ else if(/phân vân|so sánh|hai nhóm|khác nhau|chọn ngành/.test(t)) a=best&&second?`Hai gợi ý nổi bật là ${best.name} (${best.score}/100) và ${second.name} (${second.score}/100). Đừng chỉ chọn theo điểm số: hãy so sánh môn học chính, công việc hằng ngày, môi trường làm việc và chương trình đào tạo. Thử một hoạt động nhỏ của mỗi nhóm sẽ giúp bạn đối chiếu.`:"Hãy so sánh nội dung học, công việc hằng ngày và môi trường làm việc của từng ngành, rồi thử một hoạt động nhỏ ở mỗi lĩnh vực.";
+ else if(/trường|đại học|tuyển sinh|học phí/.test(t)) a="Hãy kiểm tra website và đề án tuyển sinh chính thức của từng trường vì ngành đào tạo, học phí, tổ hợp và phương thức xét tuyển có thể thay đổi theo năm.";
+ else if(/nghề|công việc|làm gì/.test(t)) a=best?`Trong ${best.name}, các nghề gợi ý gồm ${(best.jobs||[]).slice(0,6).join(", ")}. Bạn nên đọc mô tả công việc để biết nhiệm vụ hằng ngày, kỹ năng cần có và môi trường làm việc.`:"Hãy chọn một nhóm ngành trong Top 5 để xem danh sách nghề gợi ý.";
+ else a=`Mình đã nhận câu hỏi. Theo hồ sơ hiện tại, nhóm nổi bật nhất là ${best?.name||"chưa xác định"}${best?` (${best.score}/100)`:""}. Bạn có thể hỏi cụ thể về lý do phù hợp, kỹ năng cần cải thiện, nghề nghiệp, trường học hoặc hoạt động trải nghiệm.`;
+ addCareerMessage("bot",a);
+}
+function resetAll(){document.querySelectorAll('input[type="range"]').forEach(el=>{el.value=0;const out=document.getElementById("v_"+el.id);if(out)out.textContent="0/5";});document.getElementById("resultContent").innerHTML='<div class="empty">Hoàn thành đánh giá và nhấn “Phân tích hồ sơ” để xem kết quả.</div>';latestCareerResults=[];latestCareerPayload=null;document.getElementById("aiAdviceContent").innerHTML="";document.getElementById("careerChat").style.display="none";document.getElementById("careerChatLog").innerHTML="";document.getElementById("aiStatus").textContent="Cần có kết quả phân tích trước.";updateProgress();go("profile");}
+
+function copyResult(){let txt=[...document.querySelectorAll(".result")].map((e,i)=>`${i+1}. ${e.querySelector("h3").textContent} — ${e.querySelector(".score").textContent.trim()}`).join("\n");navigator.clipboard?.writeText("KẾT QUẢ CAREER COMPASS\n"+txt).then(()=>alert("Đã sao chép kết quả."),()=>alert("Trình duyệt không cho phép sao chép tự động."));}
+updateProgress();
+</script></body></html>
