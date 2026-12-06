@@ -1,6 +1,9 @@
 # Career Compass – bản nâng cấp lộ trình cá nhân hóa
 
 ## Nâng cấp
+- Mở rộng khung tư vấn trong trang kết quả phân tích với nhiều nhóm câu hỏi và câu trả lời theo hồ sơ.
+- Thêm mục riêng “Tư vấn hướng nghiệp” trên thanh điều hướng, có câu hỏi gợi ý và khung trò chuyện độc lập.
+- Tư vấn ngoại tuyến theo quy tắc; không cần API key, không gửi dữ liệu lên dịch vụ AI. Câu hỏi ngoài phạm vi sẽ được thông báo rõ, không tự bịa câu trả lời.
 - Lộ trình 12 tuần được tạo sau khi phân tích hồ sơ.
 - Chọn bất kỳ nhóm ngành nào trong Top 5 để xem lộ trình tương ứng.
 - Cá nhân hóa theo khối lớp, điểm phù hợp, môn học, năng khiếu và sở thích.
