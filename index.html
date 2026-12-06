@@ -22,7 +22,7 @@ footer{text-align:center;color:#8a94a8;font-size:12px;padding:28px 0}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.side strong{display:none}.nav{white-space:nowrap;width:auto}.nav span{display:none}.grid{grid-template-columns:1fr}}
 @media(max-width:520px){.shell{padding:12px}.hero{padding:24px 20px;border-radius:21px}.stat-grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.section-head{align-items:start;flex-direction:column}.card{padding:15px}}
 @media print{body{background:#fff}.shell{max-width:none;padding:0}.hero{box-shadow:none}.side,.actions,.no-print{display:none!important}.layout{display:block}.panel{display:block!important;break-inside:avoid}.card,.result{box-shadow:none}footer{display:none}}
-</style></head>
+.roadmap-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0}.roadmap-toolbar .field{min-width:240px;flex:1;margin:0}.roadmap-phase{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}.roadmap-phase h3{margin:0 0 5px}.roadmap-task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #f0f2f7}.roadmap-task input{margin-top:5px;accent-color:var(--a);width:17px;height:17px;flex:0 0 auto}.roadmap-task label{font-size:13px;cursor:pointer}.roadmap-progress{height:9px;background:#edf0f7;border-radius:99px;overflow:hidden}.roadmap-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width .2s}.roadmap-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.roadmap-kpi .stat{padding:13px}.roadmap-kpi b{font-size:22px}@media(max-width:520px){.roadmap-kpi{grid-template-columns:1fr 1fr}.roadmap-kpi .stat:last-child{grid-column:auto}}</style></head>
 <body><div class="shell">
 <header class="hero"><div class="brand">CAREER COMPASS / STUDENT EDITION</div><h1>Khám phá thế mạnh.<br>Kiến tạo tương lai.</h1><p>Bản mẫu định hướng nghề nghiệp kết nối năng lực học tập, năng khiếu, sở thích và tín hiệu thị trường lao động để gợi ý nhóm ngành nên khám phá.</p><div class="hero-foot"><span class="pill">✦ Cá nhân hóa theo hồ sơ</span><span class="pill">◈ Công thức minh bạch</span><span class="pill">✦ Tư vấn tự động không cần API</span></div></header>
 <div class="layout">
@@ -59,7 +59,7 @@ footer{text-align:center;color:#8a94a8;font-size:12px;padding:28px 0}
   </div>
   <div class="notice">Đây là tư vấn tự động theo quy tắc có sẵn, không phải AI trực tuyến. Gợi ý chỉ mang tính tham khảo; hãy kiểm chứng thông tin ngành học, tuyển sinh và thị trường từ nguồn chính thức, đồng thời trao đổi với giáo viên/người thân trước quyết định quan trọng.</div>
 </div></section>
-<section class="panel" id="roadmap"><div class="section-head"><div><div class="eyebrow">05 / NEXT STEPS</div><h2>Lộ trình khám phá ngành nghề</h2><div class="muted">Biến gợi ý thành trải nghiệm thực tế từng bước.</div></div></div><div class="grid"><div class="card"><h3>Tuần 1 · Tìm hiểu</h3><p class="muted">Chọn 2–3 nhóm ngành trong kết quả. Đọc mô tả công việc, môn học nền tảng và kỹ năng cần có.</p></div><div class="card"><h3>Tuần 2 · Trải nghiệm</h3><p class="muted">Thử một dự án nhỏ: thiết kế poster, viết bài, lập trình đơn giản, thí nghiệm hoặc hoạt động cộng đồng.</p></div><div class="card"><h3>Tuần 3 · Đối chiếu</h3><p class="muted">Tra cứu chương trình đào tạo, học phí, phương thức tuyển sinh và môi trường học của các trường.</p></div><div class="card"><h3>Tuần 4 · Trao đổi</h3><p class="muted">Trao đổi với giáo viên, người thân hoặc người đang học/làm trong lĩnh vực để kiểm chứng lựa chọn.</p></div></div><div class="notice">Định hướng nghề nghiệp là quá trình khám phá. Hãy dùng kết quả như điểm khởi đầu, không phải kết luận cố định về tương lai.</div></section>
+<section class="panel" id="roadmap"><div class="section-head"><div><div class="eyebrow">05 / YOUR PERSONAL ROADMAP</div><h2>Lộ trình dành riêng cho bạn</h2><div class="muted">Tự động xây dựng từ Top 5 ngành, môn học, năng khiếu, sở thích và khối lớp trong hồ sơ.</div></div></div><div id="roadmapContent"><div class="empty">Hãy hoàn thành đánh giá và phân tích hồ sơ để tạo lộ trình riêng.</div></div></section>
 </main></div><footer>CAREER COMPASS · Bản mẫu gợi ý theo quy tắc và trọng số · Dữ liệu được xử lý ngay trên trình duyệt</footer></div>
 <script>
 // Khi chạy trên OneCompiler: điền URL máy chủ đã deploy vào chuỗi bên dưới.
@@ -122,6 +122,7 @@ function analyze(){
  const top=scored.slice(0,5),avgScore=top.reduce((a,b)=>a+b.score,0)/top.length;
  latestCareerResults = top;
  latestCareerPayload = buildCareerPayload(top);
+ renderRoadmap(0);
  document.getElementById("resultContent").innerHTML=`
  <div class="stat-grid"><div class="stat"><b>${(top[0].score*20).toFixed(0)}/100</b><small>Điểm phù hợp cao nhất</small></div><div class="stat"><b>${top.length}</b><small>Nhóm ngành nổi bật</small></div><div class="stat"><b>${Math.round(avgScore*20)}%</b><small>Mức phù hợp trung bình Top 5</small></div></div>
  <div class="grid" style="margin-top:14px"><div class="card"><h3>So sánh mức độ phù hợp</h3><div class="chart-wrap">${top.map(x=>`<div class="chart-col"><b>${Math.round(x.score*20)}</b><i style="height:${x.score/5*72}%"></i><small>${x.name}</small></div>`).join("")}</div></div><div class="card"><h3>Cách tính điểm</h3><p class="muted" style="font-size:13px">Điểm phù hợp = 40% môn học + 30% năng khiếu + 30% sở thích. Mỗi nhóm được tính trung bình trên thang 1–5 rồi quy đổi về thang 100.</p><p class="muted" style="font-size:13px">Nếu một nhóm chưa có dữ liệu (tất cả bằng 0), hệ thống tạm bỏ trọng số nhóm đó và chuẩn hóa lại các trọng số còn lại.</p></div></div>
@@ -130,6 +131,59 @@ function analyze(){
  <div class="actions no-print"><button class="btn" onclick="go('roadmap')">Xem lộ trình khám phá →</button><button class="btn secondary" onclick="window.print()">In / Lưu PDF</button><button class="btn secondary" onclick="copyResult()">Sao chép tóm tắt</button><button class="btn secondary" onclick="resetAll()">Làm lại từ đầu</button></div>`;
  go("results");
 }
+
+
+function roadmapEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function roadmapTask(text){const id="rt_"+Math.random().toString(36).slice(2,10);return `<div class="roadmap-task"><input type="checkbox" id="${id}" onchange="updateRoadmapProgress()"><label for="${id}">${roadmapEscape(text)}</label></div>`;}
+function renderRoadmap(selectedIndex=0){
+ const root=document.getElementById("roadmapContent");
+ if(!latestCareerPayload||!latestCareerResults.length){root.innerHTML='<div class="empty">Hãy hoàn thành đánh giá và phân tích hồ sơ để tạo lộ trình riêng.</div>';return;}
+ const p=latestCareerPayload,index=Math.max(0,Math.min(Number(selectedIndex)||0,latestCareerResults.length-1)),c=latestCareerResults[index],grade=Number(p.grade||10);
+ const rated=(arr,names)=>arr.filter(x=>names.includes(x.name)&&x.score>0);
+ const ss=rated(p.subjects,c.subjects),ks=rated(p.aptitudes,c.skills),is=rated(p.interests,c.interests);
+ const strongS=[...ss].sort((a,b)=>b.score-a.score).slice(0,2),weakS=[...ss].sort((a,b)=>a.score-b.score).slice(0,2);
+ const strongK=[...ks].sort((a,b)=>b.score-a.score).slice(0,2),weakK=[...ks].sort((a,b)=>a.score-b.score).slice(0,2),strongI=[...is].sort((a,b)=>b.score-a.score).slice(0,2);
+ const gradePlan=grade===12?"Ưu tiên đối chiếu ngành, tổ hợp, phương thức xét tuyển và mốc tuyển sinh của năm dự tuyển.":grade===11?"Ưu tiên củng cố môn nền tảng, thử dự án thực tế và so sánh chương trình đào tạo.":"Ưu tiên khám phá rộng, trải nghiệm nhiều hoạt động và xây nền tảng; chưa cần chốt ngành quá sớm.";
+ const phases=[
+ ["Giai đoạn 1 · Hiểu mình và hiểu ngành","Tuần 1–2",`Kiểm chứng vì sao ${c.name} đang đứng đầu với ${Math.round(c.score*20)}/100.`,[
+ `Đọc mô tả ít nhất 3 nghề: ${(c.jobs||[]).slice(0,3).join(", ")}; ghi lại nhiệm vụ thường ngày.`,
+ `Tìm hiểu các môn nền tảng: ${c.subjects.join(", ")}.`,
+ `Đối chiếu sở thích nổi bật: ${strongI.map(x=>x.name).join(", ")||c.interests.join(", ")} với công việc thực tế.`,
+ `Xem chương trình đào tạo của ít nhất 2 trường: ${(c.schools||[]).slice(0,2).join(" và ")}.`]],
+ ["Giai đoạn 2 · Bổ sung nền tảng","Tuần 3–5","Chuyển các điểm mạnh thành lợi thế và chọn một điểm cần cải thiện.",[
+ `Duy trì môn học có lợi thế: ${strongS.map(x=>`${x.name} (${x.score}/5)`).join(", ")||"cập nhật kết quả học tập thực tế"}.`,
+ weakS.length?`Lập lịch ôn tập đều cho ${weakS.map(x=>`${x.name} (${x.score}/5)`).join(", ")}; đặt mục tiêu tiến bộ theo bài kiểm tra tiếp theo.`:"Theo dõi điểm các môn nền tảng để xác định môn cần củng cố.",
+ `Rèn kỹ năng phù hợp: ${c.skills.join(", ")}.`,
+ `Thử một nội dung nhập môn hoặc bài tập cơ bản thuộc ${c.name}.`]],
+ ["Giai đoạn 3 · Làm dự án trải nghiệm","Tuần 6–8","Tạo một sản phẩm nhỏ để kiểm chứng mức độ yêu thích lĩnh vực.",[
+ `Thực hiện thử thách thực hành: ${c.learn}`,
+ `Tạo sản phẩm có thể xem lại: bản thiết kế, bài viết, bảng phân tích, mô hình, báo cáo hoặc hoạt động cộng đồng.`,
+ `Nhờ giáo viên hoặc bạn học góp ý về mức độ hứng thú, quá trình thực hiện và điều cần cải thiện.`,
+ `Viết nhật ký trải nghiệm: phần nào hứng thú, phần nào khó và bạn có muốn tiếp tục không.`]],
+ ["Giai đoạn 4 · Đối chiếu và cập nhật","Tuần 9–12","So sánh lựa chọn, kiểm tra thông tin học tập và cập nhật hồ sơ.",[
+ `So sánh ${c.name} với ${latestCareerResults[index+1]?.name||"một nhóm ngành khác trong Top 5"} theo môn học, công việc, môi trường và yêu cầu đào tạo.`,
+ `Tra cứu đề án tuyển sinh mới nhất; xác minh ngành, mã ngành, tổ hợp, phương thức và học phí trên website chính thức.`,
+ `Trao đổi với giáo viên hướng nghiệp, người thân hoặc người đang học/làm trong lĩnh vực.`,
+ `Đánh giá lại môn học, năng khiếu và sở thích; phân tích lần nữa để xem thứ hạng có thay đổi không.`]]
+ ];
+ const total=phases.reduce((n,x)=>n+x[3].length,0);
+ root.innerHTML=`<div class="card"><div class="eyebrow">LỘ TRÌNH TẠO TỪ KẾT QUẢ CỦA BẠN</div>
+ <div class="roadmap-toolbar"><div class="field"><label for="roadmapCareer">Chọn nhóm ngành</label><select id="roadmapCareer" onchange="renderRoadmap(this.selectedIndex)">${latestCareerResults.map((x,i)=>`<option ${i===index?"selected":""}>Top ${i+1} · ${roadmapEscape(x.name)} (${Math.round(x.score*20)}/100)</option>`).join("")}</select></div><div class="field"><label>Khối lớp</label><input value="Lớp ${grade}" disabled></div></div>
+ <div class="roadmap-kpi"><div class="stat"><b>${Math.round(c.score*20)}/100</b><small>Mức phù hợp hiện tại</small></div><div class="stat"><b>12 tuần</b><small>Thời gian gợi ý</small></div><div class="stat"><b id="roadmapDone">0/${total}</b><small>Nhiệm vụ hoàn thành</small></div></div>
+ <p class="why"><b>Định hướng:</b> ${roadmapEscape(c.desc)} ${roadmapEscape(gradePlan)}</p><div class="roadmap-progress"><i id="roadmapProgressBar"></i></div></div>
+ <div class="card" style="margin-top:12px"><h3>Điểm xuất phát của bạn</h3>
+ <p class="why"><b>Môn học nổi bật:</b> ${strongS.map(x=>`${roadmapEscape(x.name)} (${x.score}/5)`).join(" · ")||"Chưa đủ dữ liệu"}</p>
+ <p class="why"><b>Môn cần theo dõi:</b> ${weakS.map(x=>`${roadmapEscape(x.name)} (${x.score}/5)`).join(" · ")||"Cập nhật thêm kết quả học tập"}</p>
+ <p class="why"><b>Năng khiếu nổi bật:</b> ${strongK.map(x=>`${roadmapEscape(x.name)} (${x.score}/5)`).join(" · ")||"Tiếp tục trải nghiệm"}</p>
+ <p class="why"><b>Kỹ năng cần rèn:</b> ${weakK.map(x=>`${roadmapEscape(x.name)} (${x.score}/5)`).join(" · ")||roadmapEscape(c.skills.join(", "))}</p>
+ <p class="why"><b>Sở thích liên quan:</b> ${strongI.map(x=>roadmapEscape(x.name)).join(" · ")||roadmapEscape(c.interests.join(", "))}</p></div>
+ ${phases.map(w=>`<div class="roadmap-phase"><div class="eyebrow">${w[1]}</div><h3>${w[0]}</h3><p class="muted" style="font-size:13px">${w[2]}</p>${w[3].map(roadmapTask).join("")}</div>`).join("")}
+ <div class="notice">Lộ trình là gợi ý thực hành theo dữ liệu tự đánh giá, không phải kết luận chắc chắn về nghề nghiệp. Hãy điều chỉnh khối lượng theo lịch học và kiểm chứng thông tin tuyển sinh từ nguồn chính thức.</div>
+ <div class="actions no-print"><button class="btn secondary" onclick="window.print()">In / Lưu lộ trình PDF</button><button class="btn secondary" onclick="resetRoadmapChecks()">Đặt lại checklist</button></div>`;
+ updateRoadmapProgress();
+}
+function updateRoadmapProgress(){const root=document.getElementById("roadmapContent"),boxes=[...root.querySelectorAll('.roadmap-task input[type="checkbox"]')],done=boxes.filter(x=>x.checked).length,label=document.getElementById("roadmapDone"),bar=document.getElementById("roadmapProgressBar");if(label)label.textContent=`${done}/${boxes.length}`;if(bar)bar.style.width=(boxes.length?done/boxes.length*100:0)+"%";}
+function resetRoadmapChecks(){document.querySelectorAll('#roadmapContent .roadmap-task input[type="checkbox"]').forEach(x=>x.checked=false);updateRoadmapProgress();}
 
 function buildCareerPayload(top){
  const readGroup=(data,prefix)=>data.map((x,i)=>({name:x[0],description:x[1],score:Number(document.getElementById(prefix+i).value)}));
@@ -207,7 +261,7 @@ function askCareer(question){
  else a=`Mình đã nhận câu hỏi. Theo hồ sơ hiện tại, nhóm nổi bật nhất là ${best?.name||"chưa xác định"}${best?` (${best.score}/100)`:""}. Bạn có thể hỏi cụ thể về lý do phù hợp, kỹ năng cần cải thiện, nghề nghiệp, trường học hoặc hoạt động trải nghiệm.`;
  addCareerMessage("bot",a);
 }
-function resetAll(){document.querySelectorAll('input[type="range"]').forEach(el=>{el.value=0;const out=document.getElementById("v_"+el.id);if(out)out.textContent="0/5";});document.getElementById("resultContent").innerHTML='<div class="empty">Hoàn thành đánh giá và nhấn “Phân tích hồ sơ” để xem kết quả.</div>';latestCareerResults=[];latestCareerPayload=null;document.getElementById("aiAdviceContent").innerHTML="";document.getElementById("careerChat").style.display="none";document.getElementById("careerChatLog").innerHTML="";document.getElementById("aiStatus").textContent="Cần có kết quả phân tích trước.";updateProgress();go("profile");}
+function resetAll(){document.querySelectorAll('input[type="range"]').forEach(el=>{el.value=0;const out=document.getElementById("v_"+el.id);if(out)out.textContent="0/5";});document.getElementById("resultContent").innerHTML='<div class="empty">Hoàn thành đánh giá và nhấn “Phân tích hồ sơ” để xem kết quả.</div>';document.getElementById("roadmapContent").innerHTML='<div class="empty">Hãy hoàn thành đánh giá và phân tích hồ sơ để tạo lộ trình riêng.</div>';latestCareerResults=[];latestCareerPayload=null;document.getElementById("aiAdviceContent").innerHTML="";document.getElementById("careerChat").style.display="none";document.getElementById("careerChatLog").innerHTML="";document.getElementById("aiStatus").textContent="Cần có kết quả phân tích trước.";updateProgress();go("profile");}
 
 function copyResult(){let txt=[...document.querySelectorAll(".result")].map((e,i)=>`${i+1}. ${e.querySelector("h3").textContent} — ${e.querySelector(".score").textContent.trim()}`).join("\n");navigator.clipboard?.writeText("KẾT QUẢ CAREER COMPASS\n"+txt).then(()=>alert("Đã sao chép kết quả."),()=>alert("Trình duyệt không cho phép sao chép tự động."));}
 updateProgress();
